@@ -1,0 +1,793 @@
+/*
+ * The look of Origin Trail: a contour map in pale grey-green, deep pine ink,
+ * and one rust-orange route. The route is the only orange thing on the page.
+ * Colours and type come from `tokens.css` and `fonts.css`.
+ */
+
+.trail-page {
+  --edge: clamp(1.1rem, 3.2vw, 3rem);
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.trail-page :is(h1, h2, h3, h4, p, ul, ol) {
+  margin: 0;
+}
+
+.trail-page :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* The buttons and fields a person works with are a size larger than the kit's own. */
+.trail-page [data-slot="button"] {
+  height: 2.75rem;
+  padding-inline: 1.1rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+.trail-page [data-slot="button"][data-size="sm"],
+.trail-page .rows-press,
+.trail-page .makers-press [data-slot="button"] {
+  height: 2.25rem;
+  padding-inline: 0.8rem;
+  font-size: 0.9375rem;
+}
+
+.trail-page [data-slot="input"],
+.trail-page [data-slot="textarea"],
+.trail-page [data-slot="native-select"] {
+  height: 2.75rem;
+  border-radius: var(--radius);
+  border-color: var(--input);
+  background: var(--card);
+  font-size: 1rem;
+}
+
+.trail-page [data-slot="textarea"] {
+  height: auto;
+  min-height: 4.25rem;
+}
+
+/* ---- The head ---- */
+
+.trail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1.25rem;
+  padding: 1.1rem var(--edge) 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.trail-head h1 {
+  font-size: 1.5rem;
+}
+
+.trail-head p {
+  color: var(--muted-foreground);
+}
+
+.trail-network {
+  margin-left: auto;
+  border-color: var(--input);
+  font-size: 0.875rem;
+}
+
+.trail-missed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem var(--edge);
+}
+
+/* ---- The map ---- */
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 21.5rem) minmax(0, 1fr);
+  gap: 0 clamp(2.25rem, 4vw, 4rem);
+  align-items: start;
+  min-height: min(44rem, 88dvh);
+  padding: clamp(1.25rem, 2.6vw, 2.25rem) calc(var(--edge) + 1.25rem) 3.5rem var(--edge);
+  isolation: isolate;
+}
+
+/* The contour lines: a drawing used as a stencil, so that its ink is one of this look's colours. */
+.sheet::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--border);
+  content: "";
+  -webkit-mask: url("/contours.svg") 0 0 / 60rem repeat;
+  mask: url("/contours.svg") 0 0 / 60rem repeat;
+}
+
+.sheet-plate {
+  position: sticky;
+  top: 1.25rem;
+  display: grid;
+  gap: 1.35rem;
+  padding: 1.5rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow);
+  outline: 1px solid var(--border);
+  outline-offset: -0.4rem;
+}
+
+.sheet-group {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.sheet-example {
+  justify-self: start;
+  border-color: var(--input);
+  font-size: 0.9375rem;
+}
+
+.sheet-facts {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sheet-facts h2 {
+  font-size: clamp(2rem, 2.9vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.sheet-number,
+.sheet-count {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-state {
+  margin-top: 0.35rem !important;
+  padding-left: 0.8rem;
+  border-left: 0.25rem solid var(--chart-1);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.sheet-state[data-state="sold"] {
+  border-left-color: var(--chart-3);
+}
+
+.sheet-state[data-state="waits"] {
+  border-left-color: var(--chart-2);
+}
+
+.sheet-honest {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+
+.sheet-honest strong {
+  font-weight: 700;
+}
+
+.sheet-empty {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 30rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--background);
+  font-size: 1.125rem;
+}
+
+.sheet-empty h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.find {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.find label,
+.field label,
+.field-label {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.find-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.find-row [data-slot="input"] {
+  flex: 1 1 6rem;
+  width: 6rem;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- The route ----
+ * On a wide map the stops run left to right, then right to left, like a road
+ * that climbs. Every stop draws the way to the next one, in the shape that fits
+ * its place; on a phone the way simply goes down.
+ */
+
+.way-field {
+  container-type: inline-size;
+}
+
+.way {
+  --mark: 2.75rem;
+  --gap: 1.75rem;
+  display: grid;
+  gap: var(--gap);
+  padding: 0;
+  list-style: none;
+}
+
+.way > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--mark) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+}
+
+.way-line {
+  position: absolute;
+  top: calc(var(--mark) / 2);
+  left: 0;
+  width: var(--mark);
+  height: calc(100% + var(--gap));
+  overflow: visible;
+  pointer-events: none;
+}
+
+.way-line path {
+  display: none;
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-linecap: round;
+  stroke-width: 5px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The way that nobody has walked yet. */
+[data-next="now"] > .way-line path {
+  stroke-dasharray: 1 11;
+}
+
+.way-line .way-down {
+  display: inline;
+}
+
+.way-mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: var(--mark);
+  height: var(--mark);
+  place-items: center;
+  border: 3px solid var(--chart-1);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.way-mark svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+[data-kind="sold"] > .way-mark {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+[data-kind="rescued"] > .way-mark,
+[data-kind="waits"] > .way-mark {
+  border-color: var(--chart-2);
+}
+
+[data-kind="now"] > .way-mark,
+[data-kind="waits"] > .way-mark {
+  border-style: dashed;
+}
+
+/* The words stand on the map's own ground, so the contour lines stop around them. */
+.way-words {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-self: start;
+  gap: 0.2rem;
+  max-width: 100%;
+  padding: 0.3rem 0.6rem 0.45rem;
+  border-radius: var(--radius);
+  background: var(--background);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.way-kind {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.way-words h3 {
+  font-size: 1.375rem;
+}
+
+.way-when {
+  display: grid;
+  justify-items: start;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.way-wallet {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.way-note {
+  margin-top: 0.3rem !important;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--input);
+}
+
+@container (min-width: 38rem) {
+  .way {
+    --gap: 2.25rem;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .way > li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .way-words {
+    margin-left: -0.6rem;
+  }
+
+  .way-line .way-down {
+    display: none;
+  }
+
+  .way-line .way-across {
+    display: inline;
+  }
+
+  .way-line {
+    top: calc(var(--mark) * 0.18);
+    left: calc(var(--mark) / 2);
+    width: calc(100% + 1.5rem);
+    height: calc(var(--mark) * 0.64);
+  }
+}
+
+/* Three stops to a row. */
+@container (min-width: 38rem) and (max-width: 57.99rem) {
+  .way > :nth-child(6n + 1),
+  .way > :nth-child(6n) {
+    grid-column: 1;
+  }
+
+  .way > :nth-child(6n + 2),
+  .way > :nth-child(6n + 5) {
+    grid-column: 2;
+  }
+
+  .way > :nth-child(6n + 3),
+  .way > :nth-child(6n + 4) {
+    grid-column: 3;
+  }
+
+  .way > :is(:nth-child(6n + 4), :nth-child(6n + 5)) > .way-line {
+    left: calc(var(--mark) / 2 - 100% - 1.5rem);
+  }
+
+  .way > :nth-child(3n) > .way-line {
+    top: calc(var(--mark) / 2);
+    height: calc(100% + var(--gap));
+  }
+
+  .way > :nth-child(3n) > .way-line .way-across {
+    display: none;
+  }
+
+  .way > :nth-child(6n + 3) > .way-line {
+    width: calc(100% - 0.25rem);
+  }
+
+  .way > :nth-child(6n + 3) > .way-line .way-bend-right,
+  .way > :nth-child(6n) > .way-line .way-bend-left {
+    display: inline;
+  }
+
+  .way > :nth-child(6n) > .way-line {
+    left: -2rem;
+    width: calc(var(--mark) / 2 + 2rem);
+  }
+}
+
+/* Four stops to a row. */
+@container (min-width: 58rem) {
+  .way {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .way > :nth-child(8n + 1),
+  .way > :nth-child(8n) {
+    grid-column: 1;
+  }
+
+  .way > :nth-child(8n + 2),
+  .way > :nth-child(8n + 7) {
+    grid-column: 2;
+  }
+
+  .way > :nth-child(8n + 3),
+  .way > :nth-child(8n + 6) {
+    grid-column: 3;
+  }
+
+  .way > :nth-child(8n + 4),
+  .way > :nth-child(8n + 5) {
+    grid-column: 4;
+  }
+
+  .way > :is(:nth-child(8n + 5), :nth-child(8n + 6), :nth-child(8n + 7)) > .way-line {
+    left: calc(var(--mark) / 2 - 100% - 1.5rem);
+  }
+
+  .way > :nth-child(4n) > .way-line {
+    top: calc(var(--mark) / 2);
+    height: calc(100% + var(--gap));
+  }
+
+  .way > :nth-child(4n) > .way-line .way-across {
+    display: none;
+  }
+
+  .way > :nth-child(8n + 4) > .way-line {
+    width: calc(100% - 0.25rem);
+  }
+
+  .way > :nth-child(8n + 4) > .way-line .way-bend-right,
+  .way > :nth-child(8n) > .way-line .way-bend-left {
+    display: inline;
+  }
+
+  .way > :nth-child(8n) > .way-line {
+    left: -2rem;
+    width: calc(var(--mark) / 2 + 2rem);
+  }
+}
+
+/* ---- The parts under the map ---- */
+
+.part,
+.part-label {
+  display: grid;
+  gap: 1.5rem 3rem;
+  padding: 2.75rem var(--edge);
+  border-top: 1px solid var(--border);
+}
+
+.part > h2,
+.label-words h2 {
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.part-makers,
+.part-organizer,
+.part-publish {
+  background: var(--card);
+}
+
+.part-makers,
+.part-publish {
+  grid-template-columns: minmax(0, 21.5rem) minmax(0, 1fr);
+  align-items: start;
+}
+
+.part-makers > h2,
+.part-organizer > h2 {
+  grid-column: 1 / -1;
+}
+
+.part-side {
+  display: grid;
+  gap: 1rem;
+}
+
+.part-words {
+  display: grid;
+  gap: 1rem;
+  max-width: 38rem;
+  font-size: 1.125rem;
+}
+
+.part-work,
+.part-organizer {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: start;
+}
+
+.part-work {
+  display: grid;
+  gap: 2.5rem 3rem;
+}
+
+.part-work > .st-note,
+.part-organizer > .st-note {
+  grid-column: 1 / -1;
+}
+
+.job {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--foreground);
+}
+
+.job > :is(.field, .rows, .makers) {
+  width: 100%;
+}
+
+.job h3 {
+  font-size: 1.375rem;
+}
+
+.job h4 {
+  font-size: 1.125rem;
+}
+
+.job-about {
+  margin-top: -0.7rem !important;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field-select {
+  width: 100%;
+}
+
+.field-wrong {
+  color: var(--destructive);
+  font-size: 0.9375rem;
+}
+
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.trail-page .kinds-press {
+  height: 2.5rem;
+  padding-inline: 0.8rem;
+  border-color: var(--input);
+}
+
+.trail-page :is(.kinds-press, .rows-press)[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.rows,
+.makers {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li,
+.makers > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.rows strong,
+.makers strong {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rows strong {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.rows span:not([data-slot]),
+.makers span:not([data-slot]) {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.rows [data-state="waits"] > span {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.part-list .rows {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  column-gap: 3rem;
+}
+
+.rows-more,
+.makers-press {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.makers > li {
+  justify-content: space-between;
+}
+
+.makers > li > p {
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.makers-ask {
+  display: grid;
+  flex-basis: 100%;
+  gap: 0.6rem;
+}
+
+.part-how ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.part-how li {
+  max-width: 34rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--input);
+}
+
+/* ---- The label ---- */
+
+.part-label {
+  grid-template-columns: minmax(0, 21.5rem) minmax(0, 1fr);
+  align-items: center;
+}
+
+.label-words {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.label-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 37rem;
+  padding: 1.5rem;
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+  overflow-wrap: anywhere;
+}
+
+.label-number {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 4.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.label-card h3 {
+  font-size: 1.5rem;
+}
+
+.label-card div {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+}
+
+.label-address {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 60rem) {
+  .sheet,
+  .part-makers,
+  .part-publish,
+  .part-label {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet {
+    gap: 1.75rem;
+    padding-right: var(--edge);
+  }
+
+  .sheet-plate {
+    position: static;
+    gap: 1.1rem;
+    padding: 1.2rem;
+  }
+
+  .sheet-way {
+    padding-left: 1.25rem;
+  }
+
+  .part,
+  .part-label {
+    padding-block: 2rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .trail-network {
+    margin-left: 0;
+  }
+
+  .sheet-way {
+    padding-left: 0;
+  }
+
+  .label-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .trail-page {
+    min-height: 0;
+  }
+
+  .part-label {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+}
